@@ -37,6 +37,7 @@ export const SITE_CONFIG = {
     appIcon: '/assets/file_00000000234c821197c0163a9c1f639c.png',
     creatorPortrait: creatorCutout,
     heroMockup: '/assets/1_20261221_171522_0000.png',
+    cover: '/assets/cover.png',
     promoRetail: '/assets/file_000000009c4082108117095db3bfe0a2.png',
     promoDukaan: '/assets/1797922343522.png',
   },

@@ -102,27 +102,47 @@ export const HomePage: React.FC = () => {
         });
       }
 
-      // 4. Comparison Cards
+      // 4. Comparison Cards (Mobile-friendly GPU transforms)
+      const isMobile = window.innerWidth < 768;
       gsap.fromTo(
         '.compare-left',
-        { x: -36, opacity: 0 },
+        { x: isMobile ? 0 : -36, y: isMobile ? 24 : 0, opacity: 0 },
         {
           x: 0,
+          y: 0,
           opacity: 1,
-          duration: 0.75,
+          duration: 0.7,
+          force3D: true,
           ease: 'power3.out',
           scrollTrigger: { trigger: '#why-offline', start: 'top 88%', once: true },
         }
       );
       gsap.fromTo(
         '.compare-right',
-        { x: 36, opacity: 0 },
+        { x: isMobile ? 0 : 36, y: isMobile ? 24 : 0, opacity: 0 },
         {
           x: 0,
+          y: 0,
           opacity: 1,
-          duration: 0.75,
+          duration: 0.7,
+          force3D: true,
           ease: 'power3.out',
           scrollTrigger: { trigger: '#why-offline', start: 'top 88%', once: true },
+        }
+      );
+
+      // Cover Banner Reveal
+      gsap.fromTo(
+        '.cover-banner',
+        { y: 28, scale: 0.98, opacity: 0 },
+        {
+          y: 0,
+          scale: 1,
+          opacity: 1,
+          duration: 0.75,
+          force3D: true,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: '.cover-banner', start: 'top 88%', once: true },
         }
       );
 
@@ -364,6 +384,20 @@ export const HomePage: React.FC = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* COVER SHOWCASE */}
+      <section className="py-12 sm:py-16 border-b border-[#E2E8F0] bg-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="cover-banner glass-card overflow-hidden rounded-3xl p-2 sm:p-3">
+            <img
+              src={SITE_CONFIG.assets.cover}
+              alt="VEYRO POS Feature Cover"
+              loading="lazy"
+              className="w-full h-auto rounded-2xl object-cover"
+            />
           </div>
         </div>
       </section>
@@ -696,7 +730,7 @@ export const HomePage: React.FC = () => {
                     src={SITE_CONFIG.assets.creatorPortrait}
                     alt={SITE_CONFIG.studio.role}
                     loading="lazy"
-                    className="creator-portrait relative z-10 h-76 w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.16)]"
+                    className="creator-portrait relative z-10 h-76 w-auto object-contain"
                   />
                 </div>
               </div>
